@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Momo 3D — test AR</title>
+<script type="module" src="https://unpkg.com/@google/model-viewer@4.3.1/dist/model-viewer.min.js"></script>
+<style>
+  :root { --red:#BD3E2D; --bg:#F5F1E6; --ink:#2A2321; --muted:#6B605A; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { background:var(--red); color:#fff; padding:18px 20px; text-align:center; }
+  header h1 { margin:0; font-size:22px; }
+  header p { margin:2px 0 0; opacity:.85; font-size:15px; }
+  main { max-width:560px; margin:0 auto; padding:16px; display:grid; gap:20px; }
+  .dish { background:#FFFDF8; border:1px solid #E6DECD; border-radius:16px; overflow:hidden; }
+  model-viewer { width:100%; height:320px; background:#EFE8DA; --poster-color:#EFE8DA; }
+  .info { padding:16px; }
+  .info h2 { margin:0 0 4px; font-size:20px; }
+  .info p { margin:0 0 14px; color:var(--muted); }
+  .btn { width:100%; min-height:52px; border:0; border-radius:12px; background:var(--red); color:#fff; font-size:17px; font-weight:700; letter-spacing:.5px; cursor:pointer; }
+  .btn[disabled] { opacity:.5; }
+  .hint { font-size:14px; color:var(--muted); text-align:center; padding:0 12px 24px; }
+  model-viewer::part(default-ar-button) { display:none; }
+</style>
+</head>
+<body>
+<header><h1>Momo 3D</h1><p>Test: vizualizează pizza pe masa ta</p></header>
+<main>
+  <section class="dish">
+    <model-viewer id="mv1" src="models/pizza-chicken.glb" alt="Pizza cu pui, model 3D" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1.1" camera-orbit="0deg 55deg auto"></model-viewer>
+    <div class="info"><h2>Pizza cu pui</h2><p>Mărime reală, aprox. 32 cm</p>
+      <button class="btn" data-mv="mv1">VIZUALIZEAZĂ PE MASĂ</button></div>
+  </section>
+  <section class="dish">
+    <model-viewer id="mv2" src="models/pizza-barbeque.glb" alt="Pizza barbeque, model 3D" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1.1" camera-orbit="0deg 55deg auto"></model-viewer>
+    <div class="info"><h2>Pizza Barbeque</h2><p>Mărime reală, aprox. 32 cm</p>
+      <button class="btn" data-mv="mv2">VIZUALIZEAZĂ PE MASĂ</button></div>
+  </section>
+  <p class="hint">Apasă butonul, mișcă puțin telefonul deasupra mesei până apare suprafața, apoi pune pizza pe masă.</p>
+</main>
+<script type="module">
+  for (const b of document.querySelectorAll('.btn')) {
+    const mv = document.getElementById(b.dataset.mv);
+    b.addEventListener('click', () => {
+      if (mv.canActivateAR) mv.activateAR();
+      else b.textContent = 'AR nu este disponibil pe acest dispozitiv';
+    });
+  }
+</script>
+</body>
+</html>
